@@ -1,170 +1,120 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#fffafd">
-<meta name="description" content="Маленькая вселенная двух людей: ваша история, статистика, внутренние шутки и счётчик любви.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff5f2">
 <title>Наша маленькая вселенная ♡</title>
 <style>
-:root{--ink:#29243a;--muted:#817b91;--pink:#e78eae;--rose:#fbe0e9;--lilac:#e8e0ff;--cream:#fffafd;--line:#eee6f2;--glass:#ffffffc9;--shadow:0 24px 70px #65507812}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:30px}body{margin:0;color:var(--ink);font-family:Inter,ui-rounded,"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.65;background:radial-gradient(ellipse at 5% 0%,#ffe2ec 0,transparent 34%),radial-gradient(ellipse at 100% 18%,#e9e1ff 0,transparent 34%),radial-gradient(ellipse at 50% 75%,#fff0e6 0,transparent 36%),var(--cream);overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:radial-gradient(#c8a9c9 .7px,transparent .7px);background-size:19px 19px;mask-image:linear-gradient(to bottom,#000,transparent 75%);z-index:-1}
-.wrap{max-width:1080px;margin:auto;padding:24px 24px 80px}.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 4px 24px}.brand{font-weight:850;letter-spacing:-.04em}.brand span{color:var(--pink)}.topbar a{color:var(--muted);text-decoration:none;font-size:.88rem;margin-left:18px}.hero{min-height:82vh;display:grid;place-items:center;text-align:center;position:relative;padding:60px 14px 80px;isolation:isolate}.hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(2px);z-index:-1}.hero:before{width:220px;height:220px;background:#fbdce8aa;top:12%;left:8%;animation:float 8s ease-in-out infinite}.hero:after{width:170px;height:170px;background:#e4dcffbb;bottom:13%;right:9%;animation:float 9s ease-in-out infinite reverse}@keyframes float{50%{transform:translateY(-18px) translateX(9px)}}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;letter-spacing:.14em;text-transform:uppercase;color:#b96d8d;font-size:.7rem;font-weight:850}.eyebrow:before{content:"✦";font-size:.8rem}.hero h1{font-size:clamp(3.6rem,10vw,7.8rem);line-height:.91;letter-spacing:-.085em;margin:25px 0 24px;font-weight:900;background:linear-gradient(115deg,#382a46 15%,#c26f9b 58%,#9280c8);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{max-width:600px;margin:0 auto;color:var(--muted);font-size:clamp(1rem,2.5vw,1.2rem)}.heart{font-size:2rem;color:#e58caf;animation:pulse 2s infinite}@keyframes pulse{50%{transform:scale(1.17)}}.hero-chip{display:inline-flex;margin-top:30px;padding:10px 17px;border:1px solid #f0dce8;background:#ffffffa8;border-radius:99px;color:#8f6b86;font-size:.84rem;box-shadow:0 8px 28px #a87b9710}.scroll{display:inline-flex;align-items:center;gap:8px;margin-top:40px;color:#9b8298;text-decoration:none;font-size:.9rem}
-.section{margin:34px 0 76px}.section h2{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.065em;line-height:1.08;margin:12px 0 10px}.lead{color:var(--muted);margin:0 0 27px;max-width:680px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{background:var(--glass);backdrop-filter:blur(18px);border:1px solid #fff;outline:1px solid #eee6f2;border-radius:27px;padding:25px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}.card:hover{transform:translateY(-4px);box-shadow:0 28px 65px #6550781c}.stat{grid-column:span 4;min-height:155px;position:relative;overflow:hidden}.stat:after{content:"♡";position:absolute;right:17px;top:9px;color:#f4d8e4;font-size:2.2rem;transform:rotate(12deg)}.stat .num{font-size:clamp(2.1rem,5vw,3.25rem);font-weight:900;letter-spacing:-.075em;color:#c7789b;line-height:1.15;font-variant-numeric:tabular-nums}.stat .label{font-weight:800;margin-top:11px}.small{font-size:.86rem;color:var(--muted);margin-top:6px}.wide{grid-column:span 12}.half{grid-column:span 6}.quote{font-size:1.35rem;font-weight:850;line-height:1.35;letter-spacing:-.035em}.quote small{display:block;color:var(--muted);font-size:.85rem;font-weight:500;margin-top:12px}.love-clock{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 0%,#fff0f5 45%,#f0ecff 100%);border:1px solid #fff;border-radius:34px;padding:clamp(25px,5vw,48px);text-align:center;box-shadow:0 30px 90px #8b63701c;outline:1px solid #f0e2ec}.love-clock:before{content:"♡";position:absolute;font-size:17rem;line-height:1;color:#fff8;right:-25px;top:-95px;transform:rotate(15deg);pointer-events:none}.clock-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px auto 17px;max-width:760px;position:relative}.clock-unit{background:#ffffffc9;border:1px solid #fff;border-radius:22px;padding:20px 8px;box-shadow:0 10px 28px #9d77920c}.clock-unit strong{display:block;color:#bd7296;font-size:clamp(1.8rem,5vw,3.1rem);line-height:1.1;letter-spacing:-.07em;font-variant-numeric:tabular-nums}.clock-unit span{display:block;color:var(--muted);font-size:.78rem;margin-top:9px}.clock-caption{color:var(--muted);font-size:.94rem;position:relative}.sparkle{font-size:1.25rem;letter-spacing:.55em;color:#d99ab3}.timeline{border-left:2px solid #efd4e1;margin:28px 0 0 10px;padding-left:28px}.event{position:relative;margin:0 0 30px}.event:before{content:"";position:absolute;left:-36px;top:8px;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#eaa1bd,#b9a6e7);box-shadow:0 0 0 6px #fbedf3}.date{color:#bd7296;font-size:.75rem;font-weight:900;letter-spacing:.1em}.event h3{margin:5px 0;font-size:1.18rem;letter-spacing:-.025em}.event p{margin:0;color:var(--muted)}.barrow{display:grid;grid-template-columns:50px 1fr 65px;gap:14px;align-items:center;margin:17px 0}.bar{height:13px;border-radius:99px;background:#f3eaf2;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#e9a2bd,#b8a7e7);border-radius:99px}.emoji{font-size:1.6rem}.note{background:linear-gradient(135deg,#fff0f5,#f1edff)}.footer{text-align:center;color:var(--muted);font-size:.84rem;padding:45px 10px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:99px;padding:14px 23px;background:linear-gradient(110deg,#d984a6,#9e8acb);color:white;text-decoration:none;font-weight:800;cursor:pointer;font:inherit;box-shadow:0 12px 30px #bd7e9b33;transition:transform .2s}.btn:hover{transform:translateY(-2px)}.surprise{text-align:center}.surprise #secret{display:none;margin:23px auto 0;max-width:590px;font-size:1.35rem;font-weight:800;color:#bd7296;line-height:1.5}.tag{display:inline-flex;border-radius:99px;padding:5px 10px;background:#f9eaf1;color:#a66d89;font-size:.74rem;font-weight:800;margin-bottom:12px}.joke-card{min-height:185px}.joke-card .small{line-height:1.6}.joke-card .count{display:inline-block;margin-top:12px;color:#b77a9a;font-size:.76rem;font-weight:850}.tiny-heart{text-align:center;color:#d994b1;letter-spacing:.7em;margin:25px 0}
-@media(max-width:700px){.topbar nav{display:none}.clock-grid{grid-template-columns:repeat(2,1fr)}.stat{grid-column:span 6}.half{grid-column:span 12}.hero{min-height:74vh}.wrap{padding:18px 15px 60px}.card{padding:21px}.barrow{grid-template-columns:42px 1fr 58px;gap:9px}.hero:before{left:-50px}.hero:after{right:-40px}}
-@media(max-width:390px){.stat{grid-column:span 12}.clock-grid{gap:8px}.clock-unit{padding:17px 6px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--ink:#493b50;--muted:#897b8c;--rose:#e98e9d;--pink:#f8dce1;--peach:#ffe8d9;--lav:#e9e3fa;--cream:#fffaf4;--line:#f0e2e4;--plum:#79618c;--shadow:0 18px 55px rgba(111,77,104,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 12% 3%,#ffe4e8 0,transparent 28%),radial-gradient(ellipse at 88% 18%,#e9e3fa 0,transparent 25%),linear-gradient(180deg,#fff9f5,#fff7f7 50%,#faf7ff);overflow-x:hidden}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 38px));margin:auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;color:#806e82;font-size:13px;letter-spacing:.04em}
+.brand{font-family:'Playfair Display',serif;font-size:19px;color:#76576d}.navlinks{display:flex;gap:22px}.navlinks a:hover{color:#d77d91}
+.hero{min-height:640px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:25px;padding:45px 0 70px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff9;border:1px solid #fff;padding:9px 14px;border-radius:99px;color:#a06e83;font-size:12px;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 5px 20px #b9879814}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}h1{font-size:clamp(48px,7vw,84px);line-height:.99;letter-spacing:-.045em;margin:24px 0 18px;color:#59445f}h1 em{font-style:normal;color:#df8294}.lead{font-size:17px;line-height:1.8;color:#7f7183;max-width:520px}
+.hero-note{margin-top:30px;font-family:'Playfair Display',serif;font-style:italic;color:#a26e83;font-size:18px}
+.hero-art{position:relative;min-height:440px;display:grid;place-items:center}
+.orbit{width:min(410px,90vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 43%,#fffdf9 0 22%,#ffe7e6 23% 46%,#f4e9f8 47% 67%,#fce9de 68%);box-shadow:inset 0 0 0 1px #fff,0 30px 80px #9f75931c;position:relative;display:grid;place-items:center}
+.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid #fff9;border-radius:50%;inset:23px;transform:rotate(-25deg) scaleX(1.2)}
+.orbit:after{inset:52px;transform:rotate(32deg) scaleX(1.2)}
+.heart{font-size:105px;filter:drop-shadow(0 13px 15px #d77f8b40);animation:heartbeat 2.4s infinite}
+.orbit-caption{position:absolute;bottom:67px;background:#fff9;border:1px solid #fff;padding:10px 18px;border-radius:50px;font-family:'Playfair Display',serif;font-size:15px;color:#8b657d}
+.spark{position:absolute;font-size:27px;animation:float 5s ease-in-out infinite}.s1{top:12%;left:10%}.s2{top:18%;right:5%;animation-delay:1s}.s3{bottom:13%;left:7%;animation-delay:2s}.s4{bottom:15%;right:9%;animation-delay:.5s}
+@keyframes heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.08)}16%{transform:scale(1)}24%{transform:scale(1.04)}32%{transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(8deg)}}
+.section{padding:64px 0}.section-head{text-align:center;margin:0 auto 34px;max-width:650px}.kicker{color:#d18496;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.section h2{font-size:clamp(32px,4.6vw,48px);margin:10px 0 12px}.section-head p{color:var(--muted);line-height:1.7;margin:0}
+.counter-card{background:linear-gradient(135deg,#fffdf9,#fff0f1 55%,#f4efff);border:1px solid #fff;border-radius:30px;padding:34px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
+.counter-card:before{content:"♡";position:absolute;font-size:220px;color:#fff8;left:-15px;top:-75px;transform:rotate(-15deg)}
+.counter-label{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#a07b8f;position:relative}.counter{display:flex;justify-content:center;gap:clamp(12px,4vw,42px);flex-wrap:wrap;margin:23px 0 18px;position:relative}
+.unit strong{display:block;font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,62px);font-weight:600;color:#745b83;line-height:1.1}.unit span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a18b9e}
+.counter-foot{font-family:'Playfair Display',serif;font-style:italic;color:#9b7184;font-size:16px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stat{border:1px solid #fff;background:#ffffffb8;border-radius:22px;padding:22px 18px;box-shadow:0 10px 35px #987b9010;min-height:145px;transition:.25s}
+.stat:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.stat .emoji{font-size:25px}.stat strong{display:block;font-family:'Playfair Display',serif;font-size:31px;color:#755e82;margin:9px 0 3px}.stat span{font-size:12px;color:#8d7e90;line-height:1.5}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.quote{border-radius:24px;padding:27px;background:#fffdfbcc;border:1px solid white;box-shadow:0 12px 35px #987b9010;position:relative}
+.quote:after{content:"“";position:absolute;right:20px;top:0;font:90px 'Playfair Display';color:#f3d9df}
+.quote small{color:#cb8295;text-transform:uppercase;letter-spacing:.13em;font-size:10px;font-weight:700}.quote p{font:italic 20px/1.55 'Playfair Display',serif;margin:14px 0 12px;max-width:90%}.quote footer{font-size:12px;color:#9c8b9b}
+.timeline{max-width:760px;margin:auto;position:relative}.timeline:before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:2px;background:linear-gradient(#eaa0ad,#d8c8ed)}
+.event{display:grid;grid-template-columns:40px 1fr;gap:18px;margin:0 0 22px;position:relative}.dot{width:13px;height:13px;background:#e99aaa;border:3px solid #fff;border-radius:50%;margin:7px 0 0 13px;box-shadow:0 0 0 4px #f7e4e9}.event-card{background:#ffffffbd;border:1px solid #fff;border-radius:20px;padding:20px 23px;box-shadow:0 8px 25px #987b9010}.event-date{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:#c77d91}.event-card h3{font-size:22px;margin:7px 0}.event-card p{color:#85768a;line-height:1.7;margin:0;font-size:14px}
+.love-note{background:linear-gradient(120deg,#f8e6e9,#f2edfc);border:1px solid #fff;border-radius:28px;padding:36px;text-align:center;max-width:850px;margin:auto;box-shadow:var(--shadow)}
+.love-note .big{font-size:32px}.love-note p{font:italic 22px/1.65 'Playfair Display',serif;color:#765d7e;margin:15px auto;max-width:690px}
+.word-cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:800px;margin:28px auto 0}.pill{padding:10px 17px;border-radius:99px;background:#fff;border:1px solid #f4e5e9;color:#8e6d83;box-shadow:0 5px 18px #9b78920b;font-size:13px}.pill:nth-child(3n){background:#f2edfc}.pill:nth-child(3n+1){background:#fff0eb}
+.emoji-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px 0}.emoji-chip{background:#fff;border:1px solid #fff;border-radius:18px;padding:13px 17px;min-width:88px;text-align:center;box-shadow:0 8px 25px #987b9010}.emoji-chip b{display:block;font-size:25px}.emoji-chip span{font-size:11px;color:#988899}
+.note{font-size:12px;color:#a08f9f;line-height:1.7;text-align:center;margin:22px auto 0;max-width:760px}
+.footer{padding:48px 0 60px;text-align:center;color:#a18d9f}.footer .end-heart{font-size:32px}.footer p{font:italic 18px 'Playfair Display',serif;color:#896d85}.footer small{font-size:11px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:35px}.lead{margin:auto}.hero-art{min-height:370px}.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.duo{grid-template-columns:1fr}}
+@media(max-width:480px){.wrap{width:min(100% - 26px,1120px)}.hero{padding-bottom:35px}.hero-art{min-height:310px}.orbit{width:290px}.heart{font-size:80px}.orbit-caption{bottom:45px}.section{padding:45px 0}.grid{gap:10px}.stat{padding:17px 14px;min-height:130px}.stat strong{font-size:26px}.counter-card{padding:28px 14px}.quote{padding:23px}.love-note{padding:25px 20px}}
 </style>
 </head>
 <body>
-<main class="wrap">
-<div class="topbar"><div class="brand">наша<span>♡</span>вселенная</div><nav><a href="#numbers">цифры</a><a href="#moments">моменты</a><a href="#inside-jokes">ваш лор</a></nav></div>
+<div class="wrap">
+<nav><a class="brand" href="#">наша маленькая вселенная ♡</a><div class="navlinks"><a href="#numbers">циферки</a><a href="#story">история</a><a href="#inside">наше</a></div><span>2023 — ∞</span></nav>
 <header class="hero">
-  <div>
-    <div class="eyebrow">маленькая история двух людей</div>
-    <div class="heart">♡</div>
-    <h1>Наша<br>маленькая<br>вселенная</h1>
-    <p>101 750 сообщений, тысячи голосовых, бесконечные «сладких снов» и одна история, которую хочется перечитывать.</p>
-    <div class="hero-chip">с 06 · 04 · 2023 &nbsp; ✧ &nbsp; и навсегда в процессе</div><br><a class="scroll" href="#numbers">листай в нашу историю ↓</a>
-  </div>
+ <div>
+  <div class="eyebrow">✦ маленький архив большого чувства ✦</div>
+  <h1>Это всё<br>про <em>нас.</em></h1>
+  <p class="lead">Два человека, одна переписка, миллион поводов улыбнуться. Мы собрали кусочки нашей общей истории — смешные, нежные, немного нелепые и очень-очень наши.</p>
+  <div class="hero-note">«Люблю тебя такого, какой ты есть.» ♡</div>
+ </div>
+ <div class="hero-art"><div class="orbit"><span class="heart">💗</span><div class="orbit-caption">ты + я = наше</div></div><span class="spark s1">✧</span><span class="spark s2">🌷</span><span class="spark s3">♡</span><span class="spark s4">✦</span></div>
 </header>
-
-<section class="section" aria-label="Сколько мы вместе">
-  <div class="love-clock">
-    <div class="sparkle">✧ ♡ ✧</div>
-    <div class="eyebrow">наше любимое время · с 6 апреля 2023</div>
-    <h2 style="margin-top:8px">Мы вместе уже…</h2>
-    <p class="clock-caption">И каждая секунда — ещё одна маленькая часть нашей истории.</p>
-    <div class="clock-grid" aria-live="off">
-      <div class="clock-unit"><strong id="years">0</strong><span>лет</span></div>
-      <div class="clock-unit"><strong id="months">0</strong><span>месяцев</span></div>
-      <div class="clock-unit"><strong id="days">0</strong><span>дней</span></div>
-      <div class="clock-unit"><strong id="hours">00</strong><span>часов</span></div>
-    </div>
-    <p class="clock-caption" id="clock-extra">Считаем не дни до чего-то, а дни, которые уже есть у нас. ♡</p>
-    <div class="heart" style="margin-top:10px">♥</div>
+<section class="section" id="together">
+ <div class="section-head"><div class="kicker">с того самого дня</div><h2>Время быть вместе</h2><p>Наша история началась 6 апреля 2023 года. А дальше — каждый день, каждое сообщение и всё то, что не измерить цифрами.</p></div>
+ <div class="counter-card">
+  <div class="counter-label">на 31 декабря 2026 года, 11:59 p.m.</div>
+  <div class="counter">
+   <div class="unit"><strong>1365</strong><span>дней вместе</span></div>
   </div>
+  <div class="counter-foot">3 года, 8 месяцев и 25 дней — и ни одного дня, который был бы просто «обычным» ♡</div>
+ </div>
 </section>
-
 <section class="section" id="numbers">
-  <div class="eyebrow">глава первая · мы в цифрах</div>
-  <h2>Сколько всего нас</h2>
-  <p class="lead">По архиву Telegram с 3 марта 2023 по 18 декабря 2026 года.</p>
-  <div class="grid">
-    <article class="card stat"><div class="num">101 750</div><div class="label">сообщений</div><div class="small">написанных друг другу</div></article>
-    <article class="card stat"><div class="num">62 115</div><div class="label">от неё</div><div class="small">она чуть разговорчивее ♡</div></article>
-    <article class="card stat"><div class="num">39 635</div><div class="label">от него</div><div class="small">и каждое со своим смыслом</div></article>
-    <article class="card stat"><div class="num">6 803</div><div class="label">голосовых</div><div class="small">почти 7 тысяч раз услышать друг друга</div></article>
-    <article class="card stat"><div class="num">958</div><div class="label">видеосообщений</div><div class="small">лица, эмоции и приветы</div></article>
-    <article class="card stat"><div class="num">320</div><div class="label">стикеров</div><div class="small">когда слов уже недостаточно</div></article>
-  </div>
-  <p class="small">В текстовых сообщениях — около 702 тысяч слов и 4,11 миллиона символов. Счётчик считает сообщения, а не отдельные отправленные фразы внутри одного сообщения.</p>
+ <div class="section-head"><div class="kicker">немного математики любви</div><h2>Если посчитать наше «мы»</h2><p>Цифры из Telegram-переписки. Некоторые из них впечатляют, некоторые просто очень милые.</p></div>
+ <div class="grid">
+  <div class="stat"><div class="emoji">💌</div><strong>102 166</strong><span>сообщений в архиве</span></div>
+  <div class="stat"><div class="emoji">📝</div><strong>91 277</strong><span>сообщений с текстом</span></div>
+  <div class="stat"><div class="emoji">🔤</div><strong>696 023</strong><span>слов написано друг другу</span></div>
+  <div class="stat"><div class="emoji">✨</div><strong>4 122 089</strong><span>символов в наших разговорах</span></div>
+  <div class="stat"><div class="emoji">🎙️</div><strong>6 821</strong><span>голосовых сообщений</span></div>
+  <div class="stat"><div class="emoji">🎥</div><strong>963</strong><span>видеосообщения</span></div>
+  <div class="stat"><div class="emoji">🎬</div><strong>331</strong><span>видеофайл</span></div>
+  <div class="stat"><div class="emoji">🧸</div><strong>321</strong><span>стикер — потому что слов иногда мало</span></div>
+ </div>
+ <div class="duo">
+  <article class="quote"><small>самое частое признание</small><p>«Люблю тебя»</p><footer>176 упоминаний этой фразы в переписке ♡</footer></article>
+  <article class="quote"><small>маленькая забота каждый день</small><p>«Доброе утро»</p><footer>231 раз начинали день с этих слов ☀️</footer></article>
+  <article class="quote"><small>когда хочется быть поближе</small><p>«Скучаю»</p><footer>109 маленьких признаний, что не хватает рядом</footer></article>
+  <article class="quote"><small>пусть ночь будет доброй</small><p>«Сладких снов»</p><footer>150 пожеланий спокойной ночи 🌙</footer></article>
+ </div>
+ <p class="note">Период на странице обозначен по 31 декабря 2026 года, 11:59 p.m. </p>
 </section>
-
+<section class="section" id="story">
+ <div class="section-head"><div class="kicker">странички нашей истории</div><h2>С чего всё закрутилось</h2><p>Несколько дат, которые хочется оставить в рамочке.</p></div>
+ <div class="timeline">
+  <div class="event"><div class="dot"></div><div class="event-card"><div class="event-date">6 апреля 2023</div><h3>Начало нашей истории ♡</h3><p>Тот самый день, с которого мы считаем «нас». Не просто переписка — уже своя маленькая вселенная.</p></div></div>
+  <div class="event"><div class="dot"></div><div class="event-card"><div class="event-date">14 апреля 2023</div><h3>Первое «люблю тебя» от Сонца</h3><p>«Я держусь, чтобы не сказать, что люблю тебя, только ради того, чтобы это не звучало, как поспешная подростковая эмоция спустя неделю отношений.» А чуть позже в тот же день: «Всё, ацтань, люблю тебя такого, какой ты есть.»</p></div></div>
+  <div class="event"><div class="dot"></div><div class="event-card"><div class="event-date">2 мая 2023</div><h3>Первое «люблю тебя» от Мороза</h3><p>«До сих пор не верю, что это у нас так быстро, но чувствую, что люблю тебя ❤️»</p></div></div>
+  <div class="event"><div class="dot"></div><div class="event-card"><div class="event-date">6 мая 2023</div><h3>Первый месяц вместе 🎉</h3><p>«С первым месяцем нас» — и целая россыпь праздничных эмоций.</p></div></div>
+ </div>
+</section>
+<section class="section" id="inside">
+ <div class="section-head"><div class="kicker">это поймут только свои</div><h2>Наш маленький словарик</h2><p>Слова, темы и приколы, которые уже звучат как отдельный язык нашей пары.</p></div>
+ <div class="word-cloud">
+  <span class="pill">🍈 ПОМЕЛО</span><span class="pill">🥟 пельмешки</span><span class="pill">💙 Смурф</span><span class="pill">🧚 гномик</span><span class="pill">🧸 пупс</span><span class="pill">🌯 шаверма</span><span class="pill">🐈 коты-пироожочки</span><span class="pill">🖥️ компутер</span><span class="pill">Бяки-буки</span>
+ </div>
+ <p class="note">Это не полный словарь, а маленькая витрина повторяющихся словечек и тем из переписки. У каждой такой штуки — свой контекст и своя история.</p>
+ <div class="section-head" style="margin-top:55px"><div class="kicker">настроение нашей переписки</div><h2>Эмодзи, которые живут здесь</h2><p>Самые часто встречающиеся эмодзи в текстах сообщений.</p></div>
+ <div class="emoji-row">
+  <div class="emoji-chip"><b>😅</b><span>4 389 раз</span></div><div class="emoji-chip"><b>😌</b><span>4 257 раз</span></div><div class="emoji-chip"><b>😊</b><span>3 933 раза</span></div><div class="emoji-chip"><b>😂</b><span>3 928 раз</span></div><div class="emoji-chip"><b>☺️</b><span>1 980 раз</span></div><div class="emoji-chip"><b>😍</b><span>1 401 раз</span></div>
+ </div>
+</section>
 <section class="section">
-  <div class="eyebrow">глава вторая · нежность в цифрах</div>
-  <h2>Слова, которые возвращаются</h2>
-  <p class="lead">Некоторые фразы стали почти вашим маленьким ритуалом.</p>
-  <div class="grid">
-    <article class="card stat"><div class="num">176</div><div class="label">«люблю тебя»</div><div class="small">сообщений с «люблю тебя»; ещё 35 — с точной фразой «я тебя люблю»</div></article>
-    <article class="card stat"><div class="num">109</div><div class="label">«скучаю»</div><div class="small">даже когда вы не рядом</div></article>
-    <article class="card stat"><div class="num">231</div><div class="label">«доброе утро»</div><div class="small">начинать день вместе</div></article>
-    <article class="card stat"><div class="num">150</div><div class="label">«сладких снов»</div><div class="small">заканчивать день рядом, хотя бы словами</div></article>
-    <article class="card stat"><div class="num">1 837</div><div class="label">сообщений со словом «кот»</div><div class="small">кот — это уже должность</div></article>
-    <article class="card stat"><div class="num">82</div><div class="label">упоминания «шав»</div><div class="small">романтика романтикой, а кушать хочется</div></article>
-  </div>
+ <div class="love-note"><div class="big">💌</div><div class="kicker">самое важное</div><p>Все эти цифры — просто способ посмотреть на нашу историю со стороны. Но ни одно число не расскажет, как звучит твой голос, как смешно мы иногда разговариваем и как хорошо от мысли, что мы есть друг у друга.</p><p style="font-size:19px">Пусть впереди будет ещё больше наших «помело», смеха, нежности и дней вместе.</p><div style="font-size:25px">Я люблю тебя. ♡</div></div>
 </section>
-
-<section class="section">
-  <div class="eyebrow">глава третья · характер переписки</div>
-  <h2>Ваши главные эмодзи</h2>
-  <p class="lead">Топ эмодзи по количеству появлений в текстах сообщений.</p>
-  <div class="card">
-    <div class="barrow"><span class="emoji">😅</span><div class="bar"><i style="width:100%"></i></div><b>4 379</b></div>
-    <div class="barrow"><span class="emoji">😌</span><div class="bar"><i style="width:97.2%"></i></div><b>4 257</b></div>
-    <div class="barrow"><span class="emoji">😊</span><div class="bar"><i style="width:89.5%"></i></div><b>3 920</b></div>
-    <div class="barrow"><span class="emoji">😂</span><div class="bar"><i style="width:89.4%"></i></div><b>3 916</b></div>
-    <div class="barrow"><span class="emoji">😍</span><div class="bar"><i style="width:31.9%"></i></div><b>1 395</b></div>
-  </div>
-  <p class="small">Кажется, 😅 — официальный символ вашей семейной дипломатии.</p>
-</section>
-
-<section class="section" id="moments">
-  <div class="eyebrow">глава четвёртая · важные даты</div>
-  <h2>Как всё становилось «нами»</h2>
-  <div class="timeline">
-    <div class="event"><div class="date">3 МАРТА 2023</div><h3>Начало сохранившейся переписки</h3><p>Самое раннее сообщение в загруженном архиве. С этого цифрового следа начинается наша история здесь.</p></div>
-    <div class="event"><div class="date">14 АПРЕЛЯ 2023</div><h3>Первое найденное признание</h3><p>«Всё, ацтань, люблю тебя такого, какой ты есть» — после слов о том, что не хочется торопить чувства.</p></div>
-    <div class="event"><div class="date">2 МАЯ 2023</div><h3>Слова, которые уже не спрятать</h3><p>«До сих пор не верю, что это у нас так быстро, но чувствую, что люблю тебя ❤️».</p></div>
-    <div class="event"><div class="date">6 МАЯ 2023</div><h3>Первый месяц вместе</h3><p>Вы поздравили друг друга: «С первым месяцем, кот».</p></div>
-    <div class="event"><div class="date">4 МАЯ 2023 · ВОСПОМИНАНИЕ</div><h3>Первое свидание</h3><p>В переписке вспоминается место у IKEA и магазина спорттоваров, куда он забирал её после модельки. Дата самого свидания в этом сообщении не указана.</p></div>
-  </div>
-</section>
-
-<section class="section" id="inside-jokes">
-  <div class="eyebrow">глава пятая · семейный лор</div>
-  <h2>Ваши приколы — отдельная вселенная</h2>
-  <p class="lead">Некоторые слова в обычном словаре ничего не значат. В вашем — целая история.</p>
-  <div class="grid">
-    <article class="card half joke-card"><span class="tag">легендарный запрос</span><div class="quote">«ХОЧУ ПОМЕЛО» 🍈</div><p class="small">«Я даю запрос к вселенной, что я хочу ПОМЕЛО. СИЖУ, ЖДУ😡» — вот это уровень переговоров с космосом.</p><span class="count">3 упоминания · желание сбылось не сразу</span></article>
-    <article class="card half joke-card"><span class="tag">нежное прозвище</span><div class="quote">Смурфик → гномик → пупс 💜</div><p class="small">Целая эволюция персонажа. Был даже важный выбор амплуа: «пупс или гномик».</p><span class="count">103 «смурфа» · 8 «гномиков» · 78 «пупсов»</span></article>
-    <article class="card half joke-card"><span class="tag">гастрономическая сага</span><div class="quote">«Забыл считать пельмешки» 🥟</div><p class="small">Пельмени — не просто еда, а событие с подсчётами, обсуждениями и соревнованием: «Давай пельмешками меряться!»</p><span class="count">26 сообщений со словом «пельмешки»</span></article>
-    <article class="card half joke-card"><span class="tag">техническая магия</span><div class="quote">«Компутер» 💻</div><p class="small">Устройство, которое может быть компуктером, доской-компутером и вообще отдельным участником вашей жизни.</p><span class="count">6 упоминаний «компутера»</span></article>
-    <article class="card half joke-card"><span class="tag">семейный гимн</span><div class="quote">«Гоооо-во-рят мы бяки-буки» 💃</div><p class="small">Одна строчка — и уже слышно, как где-то начинается ваш внутренний мюзикл.</p><span class="count">Найдено в переписке 4 марта 2023</span></article>
-    <article class="card half joke-card"><span class="tag">кототерапия</span><div class="quote">Коты-пироожочки 🐈</div><p class="small">Коты получили собственный титул. А рядом поселились «кыцыки», корги и другие важные пушистые персонажи.</p><span class="count">1 837 сообщений со словом «кот»</span></article>
-    <article class="card half joke-card"><span class="tag">мотивационная система</span><div class="quote">«Энергия шавермы» 🌯</div><p class="small">Когда силы заканчиваются, нужна подпитка. Романтика, забота и правильный источник энергии.</p><span class="count">82 сообщения с «шав»</span></article>
-    <article class="card half joke-card"><span class="tag">финальная мудрость</span><div class="quote">«Нет компов — нет проблем» 😂</div><p class="small">Последняя найденная фраза в архиве. Идеальная точка для главы, но точно не для всей истории.</p><span class="count">18 декабря 2026 · последнее сообщение архива</span></article>
-  </div>
-  <div class="tiny-heart">♡ ✧ ♡ ✧ ♡</div>
-</section>
-
-<section class="section">
-  <div class="card note surprise">
-    <div class="eyebrow">и ещё кое-что</div>
-    <h2>Маленькое напоминание</h2>
-    <p class="lead">Нажми, здесь спрятано послание.</p>
-    <button class="btn" onclick="document.getElementById('secret').style.display='block';this.textContent='♡ открыто'">Открыть послание</button>
-    <div id="secret">Из всех сообщений, которые можно было написать в мире, самое важное — то, что мы продолжаем писать друг другу. Я бы выбрал тебя снова. ♡</div>
-  </div>
-</section>
-
-<script>
-(() => {
-  // 6 апреля 2023 года — ваш официальный первый день вместе.
-  const started = new Date(2023, 3, 6, 0, 0, 0);
-  const el = id => document.getElementById(id);
-  const plural = (n, one, few, many) => {
-    const x = n % 10, y = n % 100;
-    return y >= 11 && y <= 14 ? many : x === 1 ? one : x >= 2 && x <= 4 ? few : many;
-  };
-  function updateLoveClock() {
-    const now = new Date();
-    let cursor = new Date(started);
-    let years = now.getFullYear() - cursor.getFullYear();
-    cursor.setFullYear(cursor.getFullYear() + years);
-    if (cursor > now) { years--; cursor.setFullYear(cursor.getFullYear() - 1); }
-    let months = (now.getFullYear() - cursor.getFullYear()) * 12 + now.getMonth() - cursor.getMonth();
-    cursor.setMonth(cursor.getMonth() + months);
-    if (cursor > now) { months--; cursor.setMonth(cursor.getMonth() - 1); }
-    const remaining = now - cursor;
-    const days = Math.floor(remaining / 86400000);
-    const hours = Math.floor((remaining % 86400000) / 3600000);
-    const totalDays = Math.floor((now - started) / 86400000);
-    el('years').textContent = years;
-    el('months').textContent = months;
-    el('days').textContent = days;
-    el('hours').textContent = String(hours).padStart(2, '0');
-    const totalSeconds = Math.floor((now - started) / 1000);
-    const seconds = totalSeconds % 60;
-    el('clock-extra').textContent = `${totalDays.toLocaleString('ru-RU')} ${plural(totalDays, 'день', 'дня', 'дней')} нашей общей истории · ${String(seconds).padStart(2, '0')} секунд прямо сейчас — и счёт продолжается. ♡`;
-  }
-  updateLoveClock();
-  setInterval(updateLoveClock, 1000);
-})();
-</script>
-<footer class="footer">Собрано из ваших сообщений, шуток и нежности · 2023—2026 ♡<br><br>Некоторые вложения Telegram не входят в текстовую статистику. Это не весь ваш мир — только его цифровая часть.</footer>
-</main>
-</body>
-</html>
+<footer class="footer"><div class="end-heart">♡</div><p>Сделано с любовью. Для нас двоих.</p><small>Наша маленькая вселенная · 2023—∞</small></footer>
+</div>
+</body></html>
