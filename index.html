@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
@@ -8,13 +9,21 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
 :root{--ink:#493b50;--muted:#897b8c;--rose:#e98e9d;--pink:#f8dce1;--peach:#ffe8d9;--lav:#e9e3fa;--cream:#fffaf4;--line:#f0e2e4;--plum:#79618c;--shadow:0 18px 55px rgba(111,77,104,.10)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 12% 3%,#ffe4e8 0,transparent 28%),radial-gradient(ellipse at 88% 18%,#e9e3fa 0,transparent 25%),linear-gradient(180deg,#fff9f5,#fff7f7 50%,#faf7ff);overflow-x:hidden}
-a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 38px));margin:auto}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 12% 3%,#ffe4e8 0,transparent 28%),radial-gradient(ellipse at 88% 18%,#e9e3fa 0,transparent 25%),linear-gradient(180deg,#fff9f5,#fff7f7 50%,#faf7ff);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 38px));margin:auto}
 nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0;color:#806e82;font-size:13px;letter-spacing:.04em}
-.brand{font-family:'Playfair Display',serif;font-size:19px;color:#76576d}.navlinks{display:flex;gap:22px}.navlinks a:hover{color:#d77d91}
+.brand{font-family:'Playfair Display',serif;font-size:19px;color:#76576d}
+.navlinks{display:flex;gap:22px}
+.navlinks a:hover{color:#d77d91}
 .hero{min-height:640px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:25px;padding:45px 0 70px;position:relative}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff9;border:1px solid #fff;padding:9px 14px;border-radius:99px;color:#a06e83;font-size:12px;letter-spacing:.12em;text-transform:uppercase;box-shadow:0 5px 20px #b9879814}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}h1{font-size:clamp(48px,7vw,84px);line-height:.99;letter-spacing:-.045em;margin:24px 0 18px;color:#59445f}h1 em{font-style:normal;color:#df8294}.lead{font-size:17px;line-height:1.8;color:#7f7183;max-width:520px}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
+h1{font-size:clamp(48px,7vw,84px);line-height:.99;letter-spacing:-.045em;margin:24px 0 18px;color:#59445f}
+h1 em{font-style:normal;color:#df8294}
+.lead{font-size:17px;line-height:1.8;color:#7f7183;max-width:520px}
 .hero-note{margin-top:30px;font-family:'Playfair Display',serif;font-style:italic;color:#a26e83;font-size:18px}
 .hero-art{position:relative;min-height:440px;display:grid;place-items:center}
 .orbit{width:min(410px,90vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 43%,#fffdf9 0 22%,#ffe7e6 23% 46%,#f4e9f8 47% 67%,#fce9de 68%);box-shadow:inset 0 0 0 1px #fff,0 30px 80px #9f75931c;position:relative;display:grid;place-items:center}
@@ -22,37 +31,69 @@ h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}h1{font-size:clamp
 .orbit:after{inset:52px;transform:rotate(32deg) scaleX(1.2)}
 .heart{font-size:105px;filter:drop-shadow(0 13px 15px #d77f8b40);animation:heartbeat 2.4s infinite}
 .orbit-caption{position:absolute;bottom:67px;background:#fff9;border:1px solid #fff;padding:10px 18px;border-radius:50px;font-family:'Playfair Display',serif;font-size:15px;color:#8b657d}
-.spark{position:absolute;font-size:27px;animation:float 5s ease-in-out infinite}.s1{top:12%;left:10%}.s2{top:18%;right:5%;animation-delay:1s}.s3{bottom:13%;left:7%;animation-delay:2s}.s4{bottom:15%;right:9%;animation-delay:.5s}
+.spark{position:absolute;font-size:27px;animation:float 5s ease-in-out infinite}
+.s1{top:12%;left:10%}.s2{top:18%;right:5%;animation-delay:1s}.s3{bottom:13%;left:7%;animation-delay:2s}.s4{bottom:15%;right:9%;animation-delay:.5s}
 @keyframes heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.08)}16%{transform:scale(1)}24%{transform:scale(1.04)}32%{transform:scale(1)}}
 @keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(8deg)}}
-.section{padding:64px 0}.section-head{text-align:center;margin:0 auto 34px;max-width:650px}.kicker{color:#d18496;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}.section h2{font-size:clamp(32px,4.6vw,48px);margin:10px 0 12px}.section-head p{color:var(--muted);line-height:1.7;margin:0}
+.section{padding:64px 0}
+.section-head{text-align:center;margin:0 auto 34px;max-width:650px}
+.kicker{color:#d18496;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.section h2{font-size:clamp(32px,4.6vw,48px);margin:10px 0 12px}
+.section-head p{color:var(--muted);line-height:1.7;margin:0}
 .counter-card{background:linear-gradient(135deg,#fffdf9,#fff0f1 55%,#f4efff);border:1px solid #fff;border-radius:30px;padding:34px;box-shadow:var(--shadow);text-align:center;position:relative;overflow:hidden}
 .counter-card:before{content:"♡";position:absolute;font-size:220px;color:#fff8;left:-15px;top:-75px;transform:rotate(-15deg)}
-.counter-label{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#a07b8f;position:relative}.counter{display:flex;justify-content:center;gap:clamp(12px,4vw,42px);flex-wrap:wrap;margin:23px 0 18px;position:relative}
-.unit strong{display:block;font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,62px);font-weight:600;color:#745b83;line-height:1.1}.unit span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a18b9e}
+.counter-label{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#a07b8f;position:relative}
+.counter{display:flex;justify-content:center;gap:clamp(12px,4vw,42px);flex-wrap:wrap;margin:23px 0 18px;position:relative}
+.unit strong{display:block;font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,62px);font-weight:600;color:#745b83;line-height:1.1}
+.unit span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a18b9e}
 .counter-foot{font-family:'Playfair Display',serif;font-style:italic;color:#9b7184;font-size:16px;position:relative}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
 .stat{border:1px solid #fff;background:#ffffffb8;border-radius:22px;padding:22px 18px;box-shadow:0 10px 35px #987b9010;min-height:145px;transition:.25s}
-.stat:hover{transform:translateY(-5px);box-shadow:var(--shadow)}.stat .emoji{font-size:25px}.stat strong{display:block;font-family:'Playfair Display',serif;font-size:31px;color:#755e82;margin:9px 0 3px}.stat span{font-size:12px;color:#8d7e90;line-height:1.5}
+.stat:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.stat .emoji{font-size:25px}
+.stat strong{display:block;font-family:'Playfair Display',serif;font-size:31px;color:#755e82;margin:9px 0 3px}
+.stat span{font-size:12px;color:#8d7e90;line-height:1.5}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
 .quote{border-radius:24px;padding:27px;background:#fffdfbcc;border:1px solid white;box-shadow:0 12px 35px #987b9010;position:relative}
 .quote:after{content:"“";position:absolute;right:20px;top:0;font:90px 'Playfair Display';color:#f3d9df}
-.quote small{color:#cb8295;text-transform:uppercase;letter-spacing:.13em;font-size:10px;font-weight:700}.quote p{font:italic 20px/1.55 'Playfair Display',serif;margin:14px 0 12px;max-width:90%}.quote footer{font-size:12px;color:#9c8b9b}
-.timeline{max-width:760px;margin:auto;position:relative}.timeline:before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:2px;background:linear-gradient(#eaa0ad,#d8c8ed)}
-.event{display:grid;grid-template-columns:40px 1fr;gap:18px;margin:0 0 22px;position:relative}.dot{width:13px;height:13px;background:#e99aaa;border:3px solid #fff;border-radius:50%;margin:7px 0 0 13px;box-shadow:0 0 0 4px #f7e4e9}.event-card{background:#ffffffbd;border:1px solid #fff;border-radius:20px;padding:20px 23px;box-shadow:0 8px 25px #987b9010}.event-date{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:#c77d91}.event-card h3{font-size:22px;margin:7px 0}.event-card p{color:#85768a;line-height:1.7;margin:0;font-size:14px}
+.quote small{color:#cb8295;text-transform:uppercase;letter-spacing:.13em;font-size:10px;font-weight:700}
+.quote p{font:italic 20px/1.55 'Playfair Display',serif;margin:14px 0 12px;max-width:90%}
+.quote footer{font-size:12px;color:#9c8b9b}
+.timeline{max-width:760px;margin:auto;position:relative}
+.timeline:before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:2px;background:linear-gradient(#eaa0ad,#d8c8ed)}
+.event{display:grid;grid-template-columns:40px 1fr;gap:18px;margin:0 0 22px;position:relative}
+.dot{width:13px;height:13px;background:#e99aaa;border:3px solid #fff;border-radius:50%;margin:7px 0 0 13px;box-shadow:0 0 0 4px #f7e4e9}
+.event-card{background:#ffffffbd;border:1px solid #fff;border-radius:20px;padding:20px 23px;box-shadow:0 8px 25px #987b9010}
+.event-date{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:#c77d91}
+.event-card h3{font-size:22px;margin:7px 0}
+.event-card p{color:#85768a;line-height:1.7;margin:0;font-size:14px}
 .love-note{background:linear-gradient(120deg,#f8e6e9,#f2edfc);border:1px solid #fff;border-radius:28px;padding:36px;text-align:center;max-width:850px;margin:auto;box-shadow:var(--shadow)}
-.love-note .big{font-size:32px}.love-note p{font:italic 22px/1.65 'Playfair Display',serif;color:#765d7e;margin:15px auto;max-width:690px}
-.word-cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:800px;margin:28px auto 0}.pill{padding:10px 17px;border-radius:99px;background:#fff;border:1px solid #f4e5e9;color:#8e6d83;box-shadow:0 5px 18px #9b78920b;font-size:13px}.pill:nth-child(3n){background:#f2edfc}.pill:nth-child(3n+1){background:#fff0eb}
-.emoji-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px 0}.emoji-chip{background:#fff;border:1px solid #fff;border-radius:18px;padding:13px 17px;min-width:88px;text-align:center;box-shadow:0 8px 25px #987b9010}.emoji-chip b{display:block;font-size:25px}.emoji-chip span{font-size:11px;color:#988899}
+.love-note .big{font-size:32px}
+.love-note p{font:italic 22px/1.65 'Playfair Display',serif;color:#765d7e;margin:15px auto;max-width:690px}
+.word-cloud{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:800px;margin:28px auto 0}
+.pill{padding:10px 17px;border-radius:99px;background:#fff;border:1px solid #f4e5e9;color:#8e6d83;box-shadow:0 5px 18px #9b78920b;font-size:13px}
+.pill:nth-child(3n){background:#f2edfc}.pill:nth-child(3n+1){background:#fff0eb}
+.emoji-row{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:24px 0}
+.emoji-chip{background:#fff;border:1px solid #fff;border-radius:18px;padding:13px 17px;min-width:88px;text-align:center;box-shadow:0 8px 25px #987b9010}
+.emoji-chip b{display:block;font-size:25px}
+.emoji-chip span{font-size:11px;color:#988899}
 .note{font-size:12px;color:#a08f9f;line-height:1.7;text-align:center;margin:22px auto 0;max-width:760px}
-.footer{padding:48px 0 60px;text-align:center;color:#a18d9f}.footer .end-heart{font-size:32px}.footer p{font:italic 18px 'Playfair Display',serif;color:#896d85}.footer small{font-size:11px}
+.footer{padding:48px 0 60px;text-align:center;color:#a18d9f}
+.footer .end-heart{font-size:32px}
+.footer p{font:italic 18px 'Playfair Display',serif;color:#896d85}
+.footer small{font-size:11px}
 @media(max-width:850px){.hero{grid-template-columns:1fr;text-align:center;padding-top:35px}.lead{margin:auto}.hero-art{min-height:370px}.grid{grid-template-columns:repeat(2,1fr)}.navlinks{display:none}.duo{grid-template-columns:1fr}}
 @media(max-width:480px){.wrap{width:min(100% - 26px,1120px)}.hero{padding-bottom:35px}.hero-art{min-height:310px}.orbit{width:290px}.heart{font-size:80px}.orbit-caption{bottom:45px}.section{padding:45px 0}.grid{gap:10px}.stat{padding:17px 14px;min-height:130px}.stat strong{font-size:26px}.counter-card{padding:28px 14px}.quote{padding:23px}.love-note{padding:25px 20px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a class="brand" href="#">наша маленькая вселенная ♡</a><div class="navlinks"><a href="#numbers">циферки</a><a href="#story">история</a><a href="#inside">наше</a></div><span>2023 — ∞</span></nav>
+<nav>
+ <a class="brand" href="#">наша маленькая вселенная ♡</a>
+ <div class="navlinks"><a href="#numbers">циферки</a><a href="#story">история</a><a href="#inside">наше</a></div>
+ <span>2023 — ∞</span>
+</nav>
+
 <header class="hero">
  <div>
   <div class="eyebrow">✦ маленький архив большого чувства ✦</div>
@@ -60,20 +101,32 @@ h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}h1{font-size:clamp
   <p class="lead">Два человека, одна переписка, миллион поводов улыбнуться. Мы собрали кусочки нашей общей истории — смешные, нежные, немного нелепые и очень-очень наши.</p>
   <div class="hero-note">«Люблю тебя такого, какой ты есть.» ♡</div>
  </div>
- <div class="hero-art"><div class="orbit"><span class="heart">💗</span><div class="orbit-caption">ты + я = наше</div></div><span class="spark s1">✧</span><span class="spark s2">🌷</span><span class="spark s3">♡</span><span class="spark s4">✦</span></div>
+ <div class="hero-art">
+  <div class="orbit"><span class="heart">💗</span><div class="orbit-caption">ты + я = наше</div></div>
+  <span class="spark s1">✧</span><span class="spark s2">🌷</span><span class="spark s3">♡</span><span class="spark s4">✦</span>
+ </div>
 </header>
+
 <section class="section" id="together">
- <div class="section-head"><div class="kicker">с того самого дня</div><h2>Время быть вместе</h2><p>Наша история началась 6 апреля 2023 года. А дальше — каждый день, каждое сообщение и всё то, что не измерить цифрами.</p></div>
+ <div class="section-head">
+  <div class="kicker">с того самого дня</div>
+  <h2>Время быть вместе</h2>
+  <p>Наша история началась 6 апреля 2023 года. А дальше — каждый день, каждое сообщение и всё то, что не измерить цифрами.</p>
+ </div>
  <div class="counter-card">
-  <div class="counter-label">на 31 декабря 2026 года, 11:59 p.m.</div>
-  <div class="counter">
-   <div class="unit"><strong>1365</strong><span>дней вместе</span></div>
-  </div>
+  <div class="counter-label">наша история · декабрь 2026</div>
+  <div class="counter"><div class="unit"><strong>1365</strong><span>дней вместе</span></div></div>
   <div class="counter-foot">3 года, 8 месяцев и 25 дней — и ни одного дня, который был бы просто «обычным» ♡</div>
  </div>
 </section>
+
 <section class="section" id="numbers">
- <div class="section-head"><div class="kicker">немного математики любви</div><h2>Если посчитать наше «мы»</h2><p>Цифры из Telegram-переписки. Некоторые из них впечатляют, некоторые просто очень милые.</p></div>
+ <div class="section-head">
+  <div class="kicker">немного математики любви</div>
+  <h2>Если посчитать наше «мы»</h2>
+  <p>Цифры из Telegram-переписки. Некоторые из них впечатляют, некоторые просто очень милые.</p>
+ </div>
+
  <div class="grid">
   <div class="stat"><div class="emoji">💌</div><strong>102 166</strong><span>сообщений в архиве</span></div>
   <div class="stat"><div class="emoji">📝</div><strong>91 277</strong><span>сообщений с текстом</span></div>
@@ -84,16 +137,80 @@ h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}h1{font-size:clamp
   <div class="stat"><div class="emoji">🎬</div><strong>331</strong><span>видеофайл</span></div>
   <div class="stat"><div class="emoji">🧸</div><strong>321</strong><span>стикер — потому что слов иногда мало</span></div>
  </div>
+
  <div class="duo">
   <article class="quote"><small>самое частое признание</small><p>«Люблю тебя»</p><footer>176 упоминаний этой фразы в переписке ♡</footer></article>
   <article class="quote"><small>маленькая забота каждый день</small><p>«Доброе утро»</p><footer>231 раз начинали день с этих слов ☀️</footer></article>
   <article class="quote"><small>когда хочется быть поближе</small><p>«Скучаю»</p><footer>109 маленьких признаний, что не хватает рядом</footer></article>
   <article class="quote"><small>пусть ночь будет доброй</small><p>«Сладких снов»</p><footer>150 пожеланий спокойной ночи 🌙</footer></article>
  </div>
- <p class="note">Период на странице обозначен по 31 декабря 2026 года, 11:59 p.m. </p>
+
+ <p class="note">Большие цифры выше — по всему архиву переписки. Следующие маленькие открытия посчитаны отдельно, начиная с 6 апреля 2023 года. Фразы считаются по количеству упоминаний в сообщениях, а не по числу отдельных разговоров.</p>
+
+ <div class="section-head" style="margin-top:58px">
+  <div class="kicker">а вот это уже про наше «каждый день»</div>
+  <h2>Маленькие рекорды большой любви</h2>
+  <p>Цифры, за которыми прячутся сотни обычных дней, разговоров и «ты где?»</p>
+ </div>
+ <div class="grid">
+  <div class="stat"><div class="emoji">📆</div><strong>1 239</strong><span>дней, когда мы переписывались</span></div>
+  <div class="stat"><div class="emoji">🫶</div><strong>1 158</strong><span>дней, когда мы оба появлялись в чате</span></div>
+  <div class="stat"><div class="emoji">🔥</div><strong>114 дней</strong><span>самая длинная серия дней подряд с сообщениями</span></div>
+  <div class="stat"><div class="emoji">💬</div><strong>76</strong><span>сообщений в среднем за каждый день с перепиской</span></div>
+  <div class="stat"><div class="emoji">💥</div><strong>1 218</strong><span>сообщений за один день — рекорд 5 июля 2023</span></div>
+  <div class="stat"><div class="emoji">💞</div><strong>10 630</strong><span>реакций оставили друг другу на сообщения</span></div>
+  <div class="stat"><div class="emoji">🌷</div><strong>57 128</strong><span>сообщений от Сонца с начала нашей истории</span></div>
+  <div class="stat"><div class="emoji">🧸</div><strong>37 374</strong><span>сообщения от Мороза с начала нашей истории</span></div>
+ </div>
+
+ <div class="section-head" style="margin-top:58px">
+  <div class="kicker">всё, что мы отправили друг другу</div>
+  <h2>Наш цифровой конвертик</h2>
+  <p>И это только то, что можно посчитать в экспорте.</p>
+ </div>
+ <div class="grid">
+  <div class="stat"><div class="emoji">🎙️</div><strong>6 225</strong><span>голосовых с 6 апреля 2023</span></div>
+  <div class="stat"><div class="emoji">🎞️</div><strong>933</strong><span>видеосообщения</span></div>
+  <div class="stat"><div class="emoji">📹</div><strong>313</strong><span>отправленных видеофайлов</span></div>
+  <div class="stat"><div class="emoji">🖼️</div><strong>295</strong><span>фотографий и картинок</span></div>
+  <div class="stat"><div class="emoji">🐣</div><strong>281</strong><span>стикер — отдельный язык любви</span></div>
+  <div class="stat"><div class="emoji">✨</div><strong>68</strong><span>анимаций и GIF-подобных файлов</span></div>
+  <div class="stat"><div class="emoji">📝</div><strong>624 924</strong><span>слова в сообщениях с начала отношений</span></div>
+  <div class="stat"><div class="emoji">⌨️</div><strong>3 753 769</strong><span>символов — целая библиотека «нас»</span></div>
+ </div>
+
+ <div class="section-head" style="margin-top:58px">
+  <div class="kicker">самые тёплые слова</div>
+  <h2>Словечки, которые хочется обнять</h2>
+  <p>Некоторые слова в нашем чате встречались особенно часто.</p>
+ </div>
+ <div class="grid">
+  <div class="stat"><div class="emoji">☀️</div><strong>216</strong><span>«доброе утро»</span></div>
+  <div class="stat"><div class="emoji">🌙</div><strong>139</strong><span>«сладких снов»</span></div>
+  <div class="stat"><div class="emoji">🌌</div><strong>133</strong><span>«спокойной ночи»</span></div>
+  <div class="stat"><div class="emoji">🥺</div><strong>109</strong><span>«скучаю»</span></div>
+  <div class="stat"><div class="emoji">💋</div><strong>109</strong><span>«целую»</span></div>
+  <div class="stat"><div class="emoji">🤗</div><strong>25</strong><span>«обнимаю»</span></div>
+  <div class="stat"><div class="emoji">🌞</div><strong>329</strong><span>«солнце»</span></div>
+  <div class="stat"><div class="emoji">🐥</div><strong>89</strong><span>«солнышко»</span></div>
+  <div class="stat"><div class="emoji">🐰</div><strong>33</strong><span>«зайка»</span></div>
+  <div class="stat"><div class="emoji">🧸</div><strong>59</strong><span>«малыш»</span></div>
+  <div class="stat"><div class="emoji">💗</div><strong>69</strong><span>«пупс»</span></div>
+  <div class="stat"><div class="emoji">💌</div><strong>176</strong><span>«люблю тебя» — и это всё ещё самое главное</span></div>
+ </div>
+
+ <div class="duo">
+  <article class="quote"><small>наш самый разговорчивый день</small><p>5 июля 2023</p><footer>1 218 сообщений за день. Кажется, нам было что обсудить 😅</footer></article>
+  <article class="quote"><small>наша маленькая привычка</small><p>Мы оба приходили сюда</p><footer>В 1 158 дней каждый из нас отправил хотя бы одно сообщение. Вот это «быть на связи» ♡</footer></article>
+ </div>
 </section>
+
 <section class="section" id="story">
- <div class="section-head"><div class="kicker">странички нашей истории</div><h2>С чего всё закрутилось</h2><p>Несколько дат, которые хочется оставить в рамочке.</p></div>
+ <div class="section-head">
+  <div class="kicker">странички нашей истории</div>
+  <h2>С чего всё закрутилось</h2>
+  <p>Несколько дат, которые хочется оставить в рамочке.</p>
+ </div>
  <div class="timeline">
   <div class="event"><div class="dot"></div><div class="event-card"><div class="event-date">6 апреля 2023</div><h3>Начало нашей истории ♡</h3><p>Тот самый день, с которого мы считаем «нас». Не просто переписка — уже своя маленькая вселенная.</p></div></div>
   <div class="event"><div class="dot"></div><div class="event-card"><div class="event-date">14 апреля 2023</div><h3>Первое «люблю тебя» от Сонца</h3><p>«Я держусь, чтобы не сказать, что люблю тебя, только ради того, чтобы это не звучало, как поспешная подростковая эмоция спустя неделю отношений.» А чуть позже в тот же день: «Всё, ацтань, люблю тебя такого, какой ты есть.»</p></div></div>
@@ -101,20 +218,48 @@ h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}h1{font-size:clamp
   <div class="event"><div class="dot"></div><div class="event-card"><div class="event-date">6 мая 2023</div><h3>Первый месяц вместе 🎉</h3><p>«С первым месяцем нас» — и целая россыпь праздничных эмоций.</p></div></div>
  </div>
 </section>
+
 <section class="section" id="inside">
- <div class="section-head"><div class="kicker">это поймут только свои</div><h2>Наш маленький словарик</h2><p>Слова, темы и приколы, которые уже звучат как отдельный язык нашей пары.</p></div>
+ <div class="section-head">
+  <div class="kicker">это поймут только свои</div>
+  <h2>Наш маленький словарик</h2>
+  <p>Слова, темы и приколы, которые уже звучат как отдельный язык нашей пары.</p>
+ </div>
  <div class="word-cloud">
   <span class="pill">🍈 ПОМЕЛО</span><span class="pill">🥟 пельмешки</span><span class="pill">💙 Смурф</span><span class="pill">🧚 гномик</span><span class="pill">🧸 пупс</span><span class="pill">🌯 шаверма</span><span class="pill">🐈 коты-пироожочки</span><span class="pill">🖥️ компутер</span><span class="pill">Бяки-буки</span>
  </div>
  <p class="note">Это не полный словарь, а маленькая витрина повторяющихся словечек и тем из переписки. У каждой такой штуки — свой контекст и своя история.</p>
- <div class="section-head" style="margin-top:55px"><div class="kicker">настроение нашей переписки</div><h2>Эмодзи, которые живут здесь</h2><p>Самые часто встречающиеся эмодзи в текстах сообщений.</p></div>
+
+ <div class="section-head" style="margin-top:55px">
+  <div class="kicker">настроение нашей переписки</div>
+  <h2>Эмодзи, которые живут здесь</h2>
+  <p>Самые часто встречающиеся эмодзи в текстах сообщений.</p>
+ </div>
  <div class="emoji-row">
-  <div class="emoji-chip"><b>😅</b><span>4 389 раз</span></div><div class="emoji-chip"><b>😌</b><span>4 257 раз</span></div><div class="emoji-chip"><b>😊</b><span>3 933 раза</span></div><div class="emoji-chip"><b>😂</b><span>3 928 раз</span></div><div class="emoji-chip"><b>☺️</b><span>1 980 раз</span></div><div class="emoji-chip"><b>😍</b><span>1 401 раз</span></div>
+  <div class="emoji-chip"><b>😅</b><span>4 389 раз</span></div>
+  <div class="emoji-chip"><b>😌</b><span>4 257 раз</span></div>
+  <div class="emoji-chip"><b>😊</b><span>3 933 раза</span></div>
+  <div class="emoji-chip"><b>😂</b><span>3 928 раз</span></div>
+  <div class="emoji-chip"><b>☺️</b><span>1 980 раз</span></div>
+  <div class="emoji-chip"><b>😍</b><span>1 401 раз</span></div>
  </div>
 </section>
+
 <section class="section">
- <div class="love-note"><div class="big">💌</div><div class="kicker">самое важное</div><p>Все эти цифры — просто способ посмотреть на нашу историю со стороны. Но ни одно число не расскажет, как звучит твой голос, как смешно мы иногда разговариваем и как хорошо от мысли, что мы есть друг у друга.</p><p style="font-size:19px">Пусть впереди будет ещё больше наших «помело», смеха, нежности и дней вместе.</p><div style="font-size:25px">Я люблю тебя. ♡</div></div>
+ <div class="love-note">
+  <div class="big">💌</div>
+  <div class="kicker">самое важное</div>
+  <p>Все эти цифры — просто способ посмотреть на нашу историю со стороны. Но ни одно число не расскажет, как звучит твой голос, как смешно мы иногда разговариваем и как хорошо от мысли, что мы есть друг у друга.</p>
+  <p style="font-size:19px">Пусть впереди будет ещё больше наших «помело», смеха, нежности и дней вместе.</p>
+  <div style="font-size:25px">Я люблю тебя. ♡</div>
+ </div>
 </section>
-<footer class="footer"><div class="end-heart">♡</div><p>Сделано с любовью. Для нас двоих.</p><small>Наша маленькая вселенная · 2023—∞</small></footer>
+
+<footer class="footer">
+ <div class="end-heart">♡</div>
+ <p>Сделано с любовью. Для нас двоих.</p>
+ <small>Наша маленькая вселенная · 2023—∞</small>
+</footer>
 </div>
-</body></html>
+</body>
+</html>
